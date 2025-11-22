@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>OS型・資格攻略｜無料診断LP</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="暗記で消耗する勉強をやめて、構造が見えた瞬間に勝手に解ける状態へ。OS型・構造理解メソッドの無料診断で最短合格ルートを設計します。" />
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-soft: #0f172a;
+      --card: #0b1220;
+      --accent: #a78bfa;
+      --accent2: #38bdf8;
+      --accent-soft: rgba(167,139,250,0.12);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --shadow: 0 18px 45px rgba(2,6,23,0.9);
+      --radius-lg: 18px;
+      --radius-sm: 999px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      background: radial-gradient(circle at top, #0b1120 0, #020617 55%, #000 100%);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .page {
+      max-width: 980px; margin: 0 auto; padding: 20px 16px 64px;
+    }
+    .hero {
+      padding: 28px 18px 32px;
+      background: radial-gradient(circle at top left, #1e293b 0, #020617 60%);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(148,163,184,0.2);
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute; inset: -80px; opacity: 0.25;
+      background:
+        radial-gradient(circle at 0 0, rgba(167,139,250,0.45), transparent 60%),
+        radial-gradient(circle at 100% 0, rgba(56,189,248,0.45), transparent 60%),
+        radial-gradient(circle at 50% 120%, rgba(129,140,248,0.45), transparent 60%);
+      pointer-events: none; z-index: -1;
+    }
+    .badge {
+      display: inline-flex; align-items: center;
+      padding: 4px 10px; border-radius: var(--radius-sm);
+      font-size: 12px; color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(167,139,250,0.5);
+      margin-bottom: 12px;
+    }
+    .hero-title {
+      font-size: 26px; font-weight: 800; margin: 0 0 8px;
+      letter-spacing: 0.02em;
+    }
+    .hero-highlight { color: var(--accent2); }
+    .hero-sub { font-size: 15px; color: var(--muted); margin-bottom: 18px; }
+    .hero-meta { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+    .hero-meta strong { color: var(--text); }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 10px 18px; border-radius: var(--radius-sm);
+      font-size: 14px; font-weight: 700; border: none; cursor: pointer;
+      background: linear-gradient(135deg, #a78bfa, #38bdf8);
+      color: #050812; box-shadow: 0 10px 30px rgba(167,139,250,0.45);
+      transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px); filter: brightness(1.05);
+      box-shadow: 0 14px 40px rgba(56,189,248,0.55);
+    }
+    .btn-secondary {
+      padding: 9px 14px; border-radius: var(--radius-sm);
+      border: 1px solid rgba(148,163,184,0.5);
+      font-size: 13px; color: var(--muted);
+      background: rgba(15,23,42,0.8);
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+    .hero-note { font-size: 11px; color: var(--muted); }
+
+    .section {
+      margin-top: 28px; padding: 20px 18px;
+      border-radius: var(--radius-lg);
+      background: rgba(15,23,42,0.92);
+      border: 1px solid var(--border);
+    }
+    .section-kicker {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.09em;
+      color: var(--muted);
+    }
+    .section-title {
+      font-size: 18px; font-weight: 700; margin: 6px 0 8px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .section p { margin: 4px 0 10px; font-size: 14px; color: var(--muted); }
+    .list { list-style: none; padding: 0; margin: 6px 0 0; font-size: 14px; color: var(--muted);}
+    .list li { padding-left: 16px; position: relative; margin-bottom: 4px;}
+    .list li::before { content: "・"; position: absolute; left: 0; color: var(--accent2); }
+
+    .cards {
+      display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px;
+    }
+    .card {
+      padding: 14px 13px; border-radius: 14px; background: var(--card);
+      border: 1px solid var(--border); box-shadow: 0 8px 24px rgba(15,23,42,0.7);
+    }
+    .card-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .card-tagline { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .price { font-size: 13px; font-weight: 700; color: var(--accent2); margin-bottom: 6px; }
+
+    .steps { list-style: none; padding: 0; margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+    .steps li { margin-bottom: 4px; }
+    .steps span { font-weight: 700; color: var(--text); margin-right: 4px; }
+
+    .cta-center { text-align: center; margin-top: 12px; }
+    .cta-center p { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .small { font-size: 11px; color: var(--muted); }
+
+    footer {
+      margin-top: 32px; padding: 12px 4px 0; font-size: 11px;
+      color: var(--muted); text-align: center;
+    }
+
+    @media (min-width: 720px) {
+      .page { padding: 32px 0 72px; }
+      .hero { padding: 34px 32px 36px; }
+      .hero-title { font-size: 32px; }
+      .section { padding: 22px 22px; }
+      .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="badge">地図理解メソッド</div>
+      <h1 class="hero-title">
+        テキストを読まない勉強法で<br />
+        <span class="hero-highlight">難関資格を最短突破</span>する
+      </h1>
+      <p class="hero-sub">
+        暗記で消耗する勉強をやめて、地図が見えた瞬間に
+        “勝手に解ける状態”へ。
+        あなた専用の最短合格ルートを無料診断で設計します。
+      </p>
+      <p class="hero-meta">
+        <strong>実績：</strong> ノー勉国立大学・宅建・簿記2級合格 / ITパスポート・MOS上級取得<br />
+        税理士・行政書士・司法書士 受験中（考え方で攻略中・税理士行書合格見込み）
+      </p>
+
+      <div class="hero-cta">
+        <!-- ★フォームURLを差し替え -->
+        <a href="#contact" class="btn-primary">無料診断（1分）に申し込む</a>
+        <span class="btn-secondary">入力1分／営業なし</span>
+      </div>
+      <p class="hero-note">
+        ※ “何をどう勉強すれば受かるか” を、考え方から最短化します。
+      </p>
+    </header>
+
+    <!-- TARGET -->
+    <section class="section">
+      <div class="section-kicker">FOR WHO</div>
+      <h2 class="section-title">こんな人に向いています</h2>
+      <ul class="list">
+        <li>テキストを読んでも頭に入らない</li>
+        <li>暗記が苦手で苦痛</li>
+        <li>過去問をやっても伸びない</li>
+        <li>勉強の全体像が見えない</li>
+        <li>時間がない中で一気に突破したい</li>
+        <li>分野を“体系で理解したい”</li>
+      </ul>
+    </section>
+
+    <!-- PROBLEM -->
+    <section class="section">
+      <div class="section-kicker">PROBLEM</div>
+      <h2 class="section-title">資格試験は「地図ゲーム」です</h2>
+      <p>
+        多くの人は、勉強を“知識の積み上げ”だと思っています。<br />
+        でも本当は違う。資格試験は、
+        <strong>論点の型と地図を見抜ける人が勝つゲーム</strong>です。
+      </p>
+      <p>
+        地図と考え方が見えた瞬間、過去問は
+        「答えが勝手に浮かぶもの」に変わります。
+      </p>
+    </section>
+
+    <!-- METHOD -->
+    <section class="section">
+      <div class="section-kicker">METHOD</div>
+      <h2 class="section-title">地図理解メソッドとは？</h2>
+      <ul class="list">
+        <li>過去問を“型（パターン）”として分類</li>
+        <li>全論点を“上位原理”に集約して圧縮</li>
+        <li>科目や分野をまたいで同じ地図を再利用</li>
+        <li>最小の努力で最大の得点へ</li>
+      </ul>
+      <p>
+        これは暗記の方法ではなく、
+        <strong>学習を“物理のように整理する方法”</strong>です。
+      </p>
+    </section>
+
+    <!-- AUTHORITY -->
+    <section class="section">
+      <div class="section-kicker">WHY ME</div>
+      <h2 class="section-title">なぜこの方法ができるのか</h2>
+      <ul class="list">
+        <li>国立大学 工学部（ロボット）で“最適化”を訓練</li>
+        <li>宅建・日商簿記2級を“理解”で短期突破</li>
+        <li>税理士法人勤務で会計の“現場”を理解</li>
+        <li>税理士/行政書士/司法書士を“1つの考え方”で攻略中</li>
+      </ul>
+      <p>
+        複雑な試験ほど、考え方と地図を持つ人が圧倒的に有利になります。
+      </p>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="section">
+      <div class="section-kicker">OFFER</div>
+      <h2 class="section-title">無料 → フロント → 伴走の流れ</h2>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-title">無料診断（1分）</div>
+          <div class="card-tagline">あなた専用の最短攻略ルートを設計</div>
+          <div class="price">0円</div>
+          <ul class="list">
+            <li>現状と目標の整理</li>
+            <li>論点の優先順位づけ</li>
+            <li>最短合格ルート提示</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">フロント教材</div>
+          <div class="card-tagline">OS過去問分類＋解法テンプレ</div>
+          <div class="price">1〜3万円</div>
+          <ul class="list">
+            <li>論点の型100一覧</li>
+            <li>解法テンプレ</li>
+            <li>最短シラバスPDF</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">伴走コーチング</div>
+          <div class="card-tagline">非同期中心で最短戦略を更新</div>
+          <div class="price">10〜30万円〜</div>
+          <ul class="list">
+            <li>学習戦略の月次・週次最適化</li>
+            <li>科目別地図作成</li>
+            <li>質問・課題の非同期サポート</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="section">
+      <div class="section-kicker">PROCESS</div>
+      <h2 class="section-title">進め方</h2>
+      <ol class="steps">
+        <li><span>① 無料診断に申し込み</span>フォーム入力（1分）</li>
+        <li><span>② その際に現状と目標をヒアリング</span></li>
+        <li><span>③ 最短攻略ルート提示</span>あなた専用の“設計図”を共有</li>
+        <li><span>④ 必要ならフロント教材へ</span>自走できるOSテンプレを提供</li>
+        <li><span>⑤ 伸びを最大化したい人は伴走へ</span>非同期中心で最短更新</li>
+      </ol>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" id="contact">
+      <div class="section-kicker">FREE DIAGNOSIS</div>
+      <h2 class="section-title">まずは無料診断から</h2>
+      <p>
+        “努力量を増やす前に、考え方を変える”。<br />
+        これだけで結果が激変します。
+      </p>
+
+      <div class="cta-center">
+        <p>入力1分で完了。営業は一切しません。</p>
+        <!-- ★ここをGoogleフォームURLに変更 -->
+        <a href="https://example.com/your-form-url" class="btn-primary" target="_blank">
+          無料診断フォームを開く
+        </a>
+        <p class="small">
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <div>理解資格攻略メソッド</div>
+      <div>© reiwabushi</div>
+    </footer>
+  </div>
+</body>
+</html>
